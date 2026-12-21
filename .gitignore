@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv
+models/*/model.safetensors
+models/*/.cache/
+runs/
+logs/
+wandb/
+rl_output/
+*.out
+*.err
