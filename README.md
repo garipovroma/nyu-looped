@@ -23,6 +23,7 @@ adaptive_depth/
   distill/     Ouro-style exit -> fair exit distillation (teacher generation, training, HF port of the exit)
 grpo_experiments/   GRPO trainer (verl) used by the RL runs
 math_utils/         prompting and answer checking
+scripts/            one launcher per experiment (see below)
 assets/             README figure
 ```
 
@@ -41,6 +42,24 @@ assets/             README figure
 
 All generation uses temperature 1.0, top-p 0.7 and a 16,384-token limit. Compute is measured as forward passes
 per answer = generated tokens × loops.
+
+## Running the experiments
+
+`scripts/` has one launcher per experiment. Set the paths in `scripts/env.sh`, then run the scripts from the repo
+root, in order; each one submits Slurm jobs.
+
+| Script | Experiment |
+|---|---|
+| `01_fixed_depth.sh` | Base model at fixed depth k=1..4 on DAPO-512, 16 answers per problem and depth |
+| `02_depth_policy_rl.sh` | RL training of the per-problem depth policy, λ=2 |
+| `03_policy_curves.sh` | Accuracy-vs-compute curves for every checkpoint, fixed-depth line and upper bound (the figure above) |
+| `04_shuffle_test.sh` | Shuffle test and depth choices by problem difficulty |
+| `05_token_depth_schedules.sh` | Per-token depth schedules (3→2, 2→3, uniform), fair and Ouro-style exit |
+| `06_exit_gate_sweep.sh` | Ouro's exit gate over 16 thresholds q, fair vs Ouro-style exit, 80 held-out problems |
+| `07_scatter_check.sh` | 1.4% of tokens at another depth, fair vs Ouro-style exit |
+| `08_distill.sh gen`, then `08_distill.sh train` | Distilling Ouro-style exit into fair exit |
+
+The sections below describe each experiment and the underlying commands.
 
 ## Experiments in the report
 

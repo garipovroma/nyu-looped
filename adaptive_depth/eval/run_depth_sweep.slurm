@@ -80,7 +80,7 @@ export VLLM_NO_USAGE_STATS=1
 # The depth-policy mode patches vLLM's Ouro forward; parallel shards then race on the shared
 # torch.compile cache (AssertionError: CacheInfo). Don't reuse compiled graphs there.
 [[ -n "${DEPTH_POLICY_CKPT:-}${DEPTH_MAP:-}" ]] && export VLLM_DISABLE_COMPILE_CACHE=1
-CACHE_ROOT="/scratch/$USER/ml/cache"
+CACHE_ROOT="${CACHE_ROOT:-/path/to/cache}"
 export VLLM_CACHE_ROOT="${VLLM_CACHE_ROOT:-$CACHE_ROOT/vllm}"
 export TRITON_CACHE_DIR="${TRITON_CACHE_DIR:-$CACHE_ROOT/triton}"
 export TORCHINDUCTOR_CACHE_DIR="${TORCHINDUCTOR_CACHE_DIR:-$CACHE_ROOT/torchinductor}"

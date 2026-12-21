@@ -33,7 +33,7 @@ source "$MAIN_REPO/.venv/bin/activate"
 mkdir -p logs "$RUN/eval"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TOKENIZERS_PARALLELISM=false VLLM_NO_USAGE_STATS=1
 export VLLM_DISABLE_COMPILE_CACHE=1
-CACHE_ROOT="/scratch/$USER/ml/cache"
+CACHE_ROOT="${CACHE_ROOT:-/path/to/cache}"
 export VLLM_CACHE_ROOT="$CACHE_ROOT/vllm" TRITON_CACHE_DIR="$CACHE_ROOT/triton" TORCHINDUCTOR_CACHE_DIR="$CACHE_ROOT/torchinductor"
 export CPATH="$HOME/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/include/python3.12${CPATH:+:$CPATH}"
 echo "distill $NAME on $(hostname), run dir $RUN"; nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
